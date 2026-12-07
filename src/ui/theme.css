@@ -1,0 +1,981 @@
+/*
+ * Mr. Winks' General Store — styled after the Myner app as seen in the case-study videos:
+ * warm orange/brown wild-west palette, plank signs, brown-bordered (not black) UI chrome,
+ * a handwritten comic face for in-game text and a Western display face for titles and buttons.
+ */
+
+:root {
+  --sun: #f9c46b;
+  --orange: #f08a24;
+  --orange-dark: #a8500f;
+  --orange-deep: #e47a24;
+  --rust: #b8461a;
+  --brown: #7a3b1a;
+  --brown-deep: #4a2410;
+  --cream: #fff4dc;
+  --paper: #fffdf8;
+  --parchment: #f6e7c4;
+  --gold: #f5c542;
+  --gold-light: #ffd968;
+  --bubble: #e3e8fb;
+  --bubble-ink: #2c2c40;
+  --line: 2.5px solid var(--brown-deep);
+  --display: 'Rye', Georgia, serif;
+  --hand: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--hand);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brown-deep);
+  background: #2a160a;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- the phone column and its backdrops ---------- */
+.phone {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  /* sunburst, like the app's home and summary screens */
+  background:
+    repeating-conic-gradient(from 0deg at 50% 18%, rgb(255 255 255 / 0.11) 0 9deg, transparent 9deg 18deg),
+    linear-gradient(180deg, var(--sun) 0%, #f29a3a 55%, var(--orange-deep) 100%);
+}
+
+/* The store interior: plank wall with two shelves, lit from above. */
+.phone-game {
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 22%, rgb(255 205 130 / 0.32), transparent 70%),
+    linear-gradient(180deg, transparent 0 31%, #4e260f 31% 32.2%, rgb(0 0 0 / 0.28) 32.2% 33.6%, transparent 33.6%),
+    linear-gradient(180deg, transparent 0 88%, #4e260f 88% 89.2%, rgb(0 0 0 / 0.28) 89.2% 90.6%, transparent 90.6%),
+    repeating-linear-gradient(90deg, #8f4d24 0 52px, #6e3818 52px 54px, #9a5629 54px 106px, #6e3818 106px 108px),
+    #8f4d24;
+}
+
+.phone-game::after {
+  /* soft vignette */
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgb(30 12 4 / 0.45));
+}
+
+/* ---------- header ---------- */
+.header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 14px 4px 18px;
+  min-height: 56px;
+}
+
+.balance {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 3px 10px 3px 30px;
+  font-family: var(--display);
+  font-size: 16px;
+  color: #fff;
+  text-shadow: 0 1px 0 var(--orange-dark);
+  background: var(--orange);
+  border: 2px solid var(--orange-dark);
+  border-radius: 8px;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
+}
+
+.balance-sack {
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  transform: translateY(-58%);
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-family: var(--display);
+  font-size: 16px;
+  color: #fff;
+  background: rgb(42 22 10 / 0.72);
+  border: 2px solid var(--brown-deep);
+  border-radius: 8px;
+}
+
+/* ---------- screens ---------- */
+.screen {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 22px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--brown-deep);
+}
+
+/* Wooden plank sign, as on "SURVEY SUMMARY" / "WEEKLY STREAK PROGRESS". */
+.plank {
+  position: relative;
+  margin: 4px 0;
+  padding: 6px 28px;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--cream);
+  text-align: center;
+  text-shadow: 0 2px 0 #6b3410;
+  background:
+    repeating-linear-gradient(180deg, rgb(110 52 16 / 0.12) 0 2px, transparent 2px 6px),
+    linear-gradient(180deg, #f2b552, #d98a2e);
+  border: 2.5px solid #6b3410;
+  border-radius: 4px;
+  box-shadow: 0 4px 0 #6b3410;
+  transform: rotate(-1.5deg);
+}
+
+.plank::before,
+.plank::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  background: #6b3410;
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.35);
+}
+
+.plank::before {
+  left: 9px;
+}
+
+.plank::after {
+  right: 9px;
+}
+
+/* ---------- host + speech bubble ---------- */
+.host-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  width: 100%;
+}
+
+.host {
+  width: 116px;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 5px 0 rgb(0 0 0 / 0.22));
+}
+
+/* Pale-blue bubble with a white rim, as in the Mine's "Too risky for my blood". */
+.bubble {
+  position: relative;
+  margin: 0 0 40px;
+  padding: 9px 13px;
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--bubble-ink);
+  background: var(--bubble);
+  border: 3px solid #fff;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1.5px #3a3a52,
+    0 4px 0 rgb(0 0 0 / 0.22);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: -9px;
+  bottom: 14px;
+  width: 13px;
+  height: 13px;
+  background: var(--bubble);
+  border-left: 3px solid #fff;
+  border-bottom: 3px solid #fff;
+  box-shadow: -1.5px 1.5px 0 #3a3a52;
+  transform: rotate(45deg);
+}
+
+/* ---------- product cards ---------- */
+.card {
+  position: relative;
+  width: 140px;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  text-align: center;
+  background: var(--paper);
+  border: var(--line);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--brown-deep);
+}
+
+.card-label {
+  position: absolute;
+  top: -12px;
+  padding: 1px 9px;
+  font-family: var(--display);
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  color: var(--cream);
+  background: var(--brown);
+  border: 2px solid var(--brown-deep);
+  border-radius: 6px;
+}
+
+.card-icon {
+  font-size: 54px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.15));
+}
+
+.card-name {
+  font-size: 18px;
+  line-height: 1.05;
+}
+
+.card-rating {
+  font-family: var(--display);
+  font-size: 20px;
+  color: var(--orange-deep);
+}
+
+/* Face-down crate. */
+.card-back {
+  background:
+    linear-gradient(35deg, transparent 46%, rgb(60 25 8 / 0.5) 46% 54%, transparent 54%),
+    repeating-linear-gradient(180deg, #a85a2a 0 28px, #7d4220 28px 31px),
+    #a85a2a;
+}
+
+.card-back-mark {
+  font-family: var(--display);
+  font-size: 64px;
+  color: var(--cream);
+  text-shadow: 0 3px 0 var(--brown-deep);
+}
+
+.card-reveal {
+  animation: flip 0.45s ease-out;
+}
+
+.card-correct {
+  animation: flip 0.45s ease-out;
+  box-shadow:
+    0 0 0 4px var(--gold),
+    0 0 26px 6px rgb(255 214 90 / 0.75),
+    0 5px 0 var(--brown-deep);
+}
+
+.card-wrong {
+  animation:
+    flip 0.45s ease-out,
+    shake 0.42s 0.45s ease-in-out;
+  box-shadow:
+    0 0 0 4px #d23a2a,
+    0 5px 0 var(--brown-deep);
+}
+
+.card-tie {
+  animation: flip 0.45s ease-out;
+  box-shadow:
+    0 0 0 4px var(--cream),
+    0 5px 0 var(--brown-deep);
+}
+
+@keyframes flip {
+  from {
+    transform: rotateY(90deg) scale(0.9);
+  }
+  to {
+    transform: rotateY(0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40%,
+  80% {
+    transform: translateX(7px) rotate(2deg);
+  }
+}
+
+/* Sparkles bursting off a correct card. */
+.sparkles {
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  opacity: 0;
+  animation: sparkle 0.9s ease-out 0.25s forwards;
+}
+
+.sparkle-0 {
+  top: 0;
+  left: 6px;
+}
+.sparkle-1 {
+  top: 10px;
+  right: 0;
+  animation-delay: 0.35s;
+}
+.sparkle-2 {
+  bottom: 30px;
+  left: -4px;
+  animation-delay: 0.45s;
+}
+.sparkle-3 {
+  bottom: 4px;
+  right: 14px;
+  animation-delay: 0.3s;
+}
+.sparkle-4 {
+  top: 46%;
+  right: -6px;
+  animation-delay: 0.5s;
+}
+
+@keyframes sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.15) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6) rotate(60deg);
+  }
+}
+
+/* ---------- star picker ---------- */
+.stars-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star {
+  position: relative;
+  font-size: 44px;
+  line-height: 1;
+  color: #ecdcbc;
+  -webkit-text-stroke: 2px var(--brown-deep);
+}
+
+.star-full {
+  color: var(--gold);
+}
+
+.star-half {
+  background: linear-gradient(90deg, var(--gold) 50%, #ecdcbc 50%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.star-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.star-hit-half {
+  left: 0;
+}
+
+.star-hit-full {
+  right: 0;
+}
+
+.star-hit:focus-visible {
+  outline: 3px solid var(--brown-deep);
+}
+
+.stars-value {
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+.stepper {
+  width: 48px;
+  height: 48px;
+  margin: 0 6px;
+  font-family: var(--display);
+  font-size: 26px;
+  line-height: 1;
+  color: #fff;
+  background: var(--brown);
+  border: 2px solid var(--brown-deep);
+  border-radius: 50%;
+  box-shadow: 0 3px 0 var(--brown-deep);
+  cursor: pointer;
+}
+
+.stepper:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stepper:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+/* ---------- buttons: flat orange with darker borders, white Western text ---------- */
+.btn {
+  min-height: 48px;
+  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--display);
+  font-size: 18px;
+  color: var(--brown-deep);
+  background: var(--cream);
+  border: 2px solid var(--orange-dark);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 #8a3f0b;
+  cursor: pointer;
+  transition: transform 0.06s;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8a3f0b;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  width: 100%;
+  color: #fff;
+  background: var(--orange);
+  text-shadow: 0 1px 0 var(--orange-dark);
+}
+
+/* ---------- game ---------- */
+.game .host-row .host {
+  width: 108px;
+}
+
+.game .table {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.vs {
+  font-family: var(--display);
+  font-size: 22px;
+  color: var(--cream);
+  text-shadow: 0 2px 0 var(--brown-deep);
+}
+
+.pot-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Parchment price tag, like the dice game's "JACKPOT" sign. */
+.pot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 20px 6px 30px;
+  color: var(--brown-deep);
+  background:
+    repeating-linear-gradient(0deg, rgb(120 70 20 / 0.05) 0 2px, transparent 2px 5px),
+    var(--parchment);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%);
+  filter: drop-shadow(0 3px 0 rgb(0 0 0 / 0.35));
+}
+
+.pot::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4.5px;
+  border-radius: 50%;
+  background: #6e3818;
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.pot-label {
+  font-family: var(--display);
+  font-size: 14px;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.pot-value {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1;
+  animation: pop 0.4s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.3);
+    color: var(--orange-deep);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* "+N" floating up from the pot after a correct guess. */
+.gain {
+  position: absolute;
+  right: 18%;
+  top: -6px;
+  font-family: var(--display);
+  font-size: 26px;
+  color: var(--gold-light);
+  -webkit-text-stroke: 1px #6b3410;
+  text-shadow: 0 2px 0 #6b3410;
+  pointer-events: none;
+  animation: float-up 0.9s ease-out forwards;
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.8);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-36px) scale(1.1);
+  }
+}
+
+.guess-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.btn-guess {
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+}
+
+.btn-higher {
+  background: var(--orange);
+}
+
+.btn-lower {
+  background: var(--rust);
+  border-color: #6e2a0e;
+}
+
+.payout {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--hand);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* The safe exit: set well apart from the guess buttons, a compact cream pill
+   like the Mine's "Escape with…", so a hurried thumb can't hit it by mistake. */
+.cashout-area {
+  margin-top: clamp(14px, 7dvh, 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.or {
+  font-size: 15px;
+  color: var(--cream);
+  opacity: 0.9;
+}
+
+.btn-cashout {
+  min-width: 62%;
+  padding-inline: 26px;
+  border-radius: 12px;
+}
+
+.keys {
+  margin: 0;
+  font-size: 13px;
+  color: var(--cream);
+  opacity: 0.7;
+}
+
+/* No keyboard on phones: drop the shortcut hint there. */
+@media (pointer: coarse) {
+  .keys {
+    display: none;
+  }
+}
+
+/* Short phones (iPhone SE): shrink the host so the safe exit still fits without scrolling. */
+@media (max-height: 700px) {
+  .game .host-row .host {
+    width: 84px;
+  }
+
+  .screen.game {
+    gap: 10px;
+    padding-bottom: 14px;
+  }
+
+  .cashout-area {
+    gap: 6px;
+  }
+}
+
+/* ---------- lead-in ---------- */
+.rate-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* The screen's main action sits on its own at the bottom, like the app's Continue. */
+.btn-bottom {
+  margin-top: auto;
+}
+
+/* ---------- ending overlay ---------- */
+.ending {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  text-align: center;
+  color: var(--cream);
+  background: radial-gradient(circle at 50% 40%, rgb(70 34 12 / 0.88), rgb(14 7 3 / 0.95));
+  animation: fade 0.3s ease-out;
+}
+
+/* Tilted white Western title, like "YOU WIN". */
+.ending-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 3px 0 #c76d0e,
+    0 6px 0 #6b3410,
+    0 0 22px rgb(255 200 80 / 0.55);
+  transform: rotate(-7deg) skewX(-6deg);
+  animation: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1);
+}
+
+.ending-title-bust {
+  color: #ffe3d8;
+  text-shadow:
+    0 3px 0 var(--rust),
+    0 6px 0 var(--brown-deep);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) skewX(-6deg) scale(1.8);
+  }
+}
+
+.ending-amount {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-size: 46px;
+  color: var(--gold-light);
+  text-shadow: 0 3px 0 #6b3410;
+}
+
+.ending .host {
+  position: relative;
+  z-index: 1;
+  width: 150px;
+}
+
+.ending .bubble {
+  z-index: 1;
+  margin: 0;
+}
+
+.ending .bubble::after {
+  display: none;
+}
+
+.ending .btn {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- gold coin shower ---------- */
+.coins {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 600px;
+}
+
+.coin {
+  position: absolute;
+  top: -80px;
+  animation: fall linear infinite;
+}
+
+.coin svg {
+  display: block;
+  animation: coin-spin 1.1s linear infinite;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.4));
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(115dvh) rotate(25deg);
+  }
+}
+
+@keyframes coin-spin {
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+/* ---------- summary: plank sign, framed board, receipt card ---------- */
+.summary {
+  justify-content: space-between;
+}
+
+.board {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(180deg, #e2742a, #c2521c);
+  border: 6px solid var(--brown);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 0 0 3px #f0a050,
+    0 5px 0 var(--brown-deep);
+}
+
+.ticket {
+  width: 100%;
+  padding: 14px 18px;
+  background:
+    radial-gradient(rgb(240 140 40 / 0.13) 1px, transparent 1.7px) 0 0 / 7px 7px,
+    var(--paper);
+  border: 2px solid var(--brown-deep);
+  border-radius: 6px;
+}
+
+.ticket-brand {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 40px;
+  text-align: center;
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px #6b3410;
+  text-shadow: 0 3px 0 #6b3410;
+}
+
+.ticket-sub {
+  margin: 4px 0 12px;
+  text-align: center;
+}
+
+.ticket-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ticket-lines li,
+.ticket-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+}
+
+.ticket-lines li {
+  font-weight: 400;
+  border-bottom: 1px dashed #d6c09a;
+}
+
+.grains {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+}
+
+.ticket-total {
+  margin-top: 6px;
+  font-family: var(--display);
+  font-size: 22px;
+}
+
+.ticket-total-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+}
+
+.corner-mort {
+  position: absolute;
+  left: 4px;
+  bottom: 74px;
+  width: 84px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .coins,
+  .sparkles,
+  .gain {
+    display: none;
+  }
+}

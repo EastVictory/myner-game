@@ -1,0 +1,148 @@
+.dev {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 100dvh;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #e8e2d4;
+}
+
+.dev-open {
+  width: min(340px, 100vw);
+  height: 100dvh;
+  background: rgb(20 14 10 / 0.95);
+  border-left: 2px solid #f28c1b;
+  overflow-y: auto;
+}
+
+.dev-toggle {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  font: inherit;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: #f5c542;
+  border: 2px solid #1a1a1a;
+  border-radius: 6px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+/* Closed: the app's orange quarter-circle wrench in the bottom-right corner. */
+.dev .dev-corner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 58px;
+  height: 58px;
+  padding: 14px 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f08a24;
+  border: 0;
+  border-top-left-radius: 58px;
+  box-shadow: -2px -2px 0 rgb(0 0 0 / 0.15);
+  cursor: pointer;
+}
+
+.dev .dev-corner:focus-visible {
+  outline: 3px solid #fff;
+}
+
+.dev-body {
+  padding: 12px 14px 24px;
+}
+
+.dev h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #f5c542;
+}
+
+.dev h3 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #f28c1b;
+}
+
+.dev-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: end;
+}
+
+.dev button {
+  font: inherit;
+  color: #1a1a1a;
+  background: #e8e2d4;
+  border: 1px solid #1a1a1a;
+  border-radius: 4px;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+.dev button[aria-pressed='true'] {
+  background: #f5c542;
+}
+
+.dev button:disabled {
+  opacity: 0.5;
+}
+
+.dev label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dev input {
+  width: 120px;
+  font: inherit;
+  padding: 3px 4px;
+}
+
+.dev-note {
+  margin: 6px 0 0;
+  opacity: 0.8;
+}
+
+.dev-table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+}
+
+.dev-table th,
+.dev-table td {
+  padding: 2px 4px;
+  text-align: right;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.dev-table th:first-child {
+  text-align: left;
+}
+
+.dev-log {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 160px;
+  overflow-y: auto;
+  word-break: break-all;
+}
+
+.dev-warn {
+  margin: 6px 0 0;
+  padding: 4px 6px;
+  color: #1a1a1a;
+  background: #f5c542;
+  border-radius: 4px;
+}
